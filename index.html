@@ -48,7 +48,8 @@
       "Sounding", "Pain Play", "Wound Fucking", "Murder Play", "Aphrodisiacs",
       "Milking", "Wet & Messy", "Quirofilia", "Robot & Human", "Objectification",
       "Vivisection", "Hunting & Prey", "Buried Alive", "Restraints", "Knotting",
-      "Gunplay"
+      "Gunplay", "Clit Torture", "Nipple Torture", "Throat Fucking", "Cum Play",
+      "Forced Intoxication", "Erotic Torture", "Abduction"
     ];
 
     const THEMES = [
@@ -56,7 +57,8 @@
       "Corruption", "Monster & Creature", "Interrogation", "Sacrifice & Ritual",
       "Stalker", "Captive", "Ghost Possession", "Blackmail", "Stranger",
       "Forced Marriage", "Body Swap", "Amnesia", "Paranormal", "Hanahaki",
-      "Ringmaster & Performer", "Priest & Sinner", "Master & Slave"
+      "Ringmaster & Performer", "Priest & Sinner", "Master & Slave",
+      "Baby Wife & Hubben", "Corporate", "Vampire"
     ];
 
     const SpinningWheel = ({ items, title, onResult }) => {
@@ -64,6 +66,7 @@
       const [rotation, setRotation] = useState(0);
       const [result, setResult] = useState(null);
       const [showResult, setShowResult] = useState(false);
+      const [lastIndex, setLastIndex] = useState(-1);
       
       const spin = () => {
         if (isSpinning) return;
@@ -73,7 +76,18 @@
         setResult(null);
         
         const spins = 5 + Math.random() * 5;
-        const randomIndex = Math.floor(Math.random() * items.length);
+        
+        // No-repeat logic: exclude last result
+        let randomIndex;
+        if (lastIndex === -1 || items.length <= 1) {
+          randomIndex = Math.floor(Math.random() * items.length);
+        } else {
+          // Pick from all indices except the last one
+          const availableIndices = items.map((_, i) => i).filter(i => i !== lastIndex);
+          randomIndex = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+        }
+        setLastIndex(randomIndex);
+        
         const degreePerItem = 360 / items.length;
         const targetRotation = rotation + (spins * 360) + (randomIndex * degreePerItem) + (degreePerItem / 2);
         
